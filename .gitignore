@@ -1,0 +1,14 @@
+/.claude
+*.o
+*.d
+*.crf
+*.lnp
+*.axf
+*.htm
+*.sct
+*.dep
+*.bak
+*.lst
+Listings/
+Objects/
+DebugConfig/

@@ -1,0 +1,71 @@
+*** Using Compiler 'V5.06 update 5 (build 528)', folder: 'C:\Keil_v5\ARM\ARMCC\Bin'
+Build target 'dianji1'
+compiling motor.c...
+..\code\motor.h(6): warning:  #1295-D: Deprecated declaration while_motor - give arg types
+  void while_motor();
+..\code\pid.h(38): warning:  #1295-D: Deprecated declaration pid_control - give arg types
+  void pid_control();
+..\code\pid.h(41): warning:  #1295-D: Deprecated declaration pid_control - give arg types
+  void pid_control();
+..\code\pid.h(54): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\mpu6050.h(102): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\motor.c(50): warning:  #1-D: last line of file ends without a newline
+  }
+..\code\motor.c: 6 warnings, 0 errors
+compiling main.c...
+../code/motor.h(6): warning:  #1295-D: Deprecated declaration while_motor - give arg types
+  void while_motor();
+../code/pid.h(38): warning:  #1295-D: Deprecated declaration pid_control - give arg types
+  void pid_control();
+../code/pid.h(41): warning:  #1295-D: Deprecated declaration pid_control - give arg types
+  void pid_control();
+../code/pid.h(54): warning:  #1-D: last line of file ends without a newline
+  #endif
+../code/mpu6050.h(102): warning:  #1-D: last line of file ends without a newline
+  #endif
+../Core/Src/main.c: 5 warnings, 0 errors
+compiling pid.c...
+..\code\motor.h(6): warning:  #1295-D: Deprecated declaration while_motor - give arg types
+  void while_motor();
+..\code\pid.h(54): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\mpu6050.h(102): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\pid.h(38): warning:  #1295-D: Deprecated declaration pid_control - give arg types
+  void pid_control();
+..\code\pid.h(41): warning:  #1295-D: Deprecated declaration pid_control - give arg types
+  void pid_control();
+..\code\pid.h(54): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\pid.c: 6 warnings, 0 errors
+compiling encoder.c...
+..\code\motor.h(6): warning:  #1295-D: Deprecated declaration while_motor - give arg types
+  void while_motor();
+..\code\pid.h(38): warning:  #1295-D: Deprecated declaration pid_control - give arg types
+  void pid_control();
+..\code\pid.h(41): warning:  #1295-D: Deprecated declaration pid_control - give arg types
+  void pid_control();
+..\code\pid.h(54): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\mpu6050.h(102): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\encoder.c: 5 warnings, 0 errors
+compiling gray_track.c...
+..\code\motor.h(6): warning:  #1295-D: Deprecated declaration while_motor - give arg types
+  void while_motor();
+..\code\pid.h(38): warning:  #1295-D: Deprecated declaration pid_control - give arg types
+  void pid_control();
+..\code\pid.h(41): warning:  #1295-D: Deprecated declaration pid_control - give arg types
+  void pid_control();
+..\code\pid.h(54): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\mpu6050.h(102): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\gray_track.c: 5 warnings, 0 errors
+linking...
+Program Size: Code=19508 RO-data=1988 RW-data=252 ZI-data=1700  
+FromELF: creating hex file...
+"dianji1\dianji1.axf" - 0 Error(s), 27 Warning(s).
+Build Time Elapsed:  00:00:03

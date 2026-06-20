@@ -1,0 +1,102 @@
+#include "ml_mpu6050.h"
+#include "i2c.h"
+
+int16_t ax, ay, az, gx, gy, gz;
+float roll_gyro, pitch_gyro, yaw_gyro;
+float roll_acc, pitch_acc, yaw_acc;
+float roll_Kalman, pitch_Kalman, yaw_Kalman;
+
+HAL_StatusTypeDef MPU6050_Write(uint8_t addr, uint8_t dat)
+{
+    return HAL_I2C_Mem_Write(&hi2c2,
+                             MPU6050_ADDR,
+                             addr,						// 内部要操作的地址
+                             I2C_MEMADD_SIZE_8BIT,		// 寄存器有多宽
+                             &dat,						
+                             1,							// 要操作几字节
+                             100);
+}
+
+HAL_StatusTypeDef MPU6050_Read(uint8_t addr, uint8_t *dat)
+{
+    return HAL_I2C_Mem_Read(&hi2c2,
+                            MPU6050_ADDR,
+                            addr,
+                            I2C_MEMADD_SIZE_8BIT,
+                            dat,
+                            1,
+                            100);
+}
+
+HAL_StatusTypeDef MPU6050_Init(void)
+{
+    uint8_t id = 0;
+
+    HAL_Delay(100);
+
+    if (MPU6050_Read(WHO_AM_I, &id) != HAL_OK)
+        return HAL_ERROR;
+
+    if (id != 0x68)
+        return HAL_ERROR;
+
+    // 退出睡眠，使用Y轴陀螺仪PLL时钟
+    if (MPU6050_Write(PWR_MGMT_1, 0x02) != HAL_OK)
+        return HAL_ERROR;
+
+    // 所有轴都使能
+    if (MPU6050_Write(PWR_MGMT_2, 0x00) != HAL_OK)
+        return HAL_ERROR;
+
+    // 采样率 = 1k / (1 + 4) = 200Hz 
+    if (MPU6050_Write(SMPLRT_DIV, 0x04) != HAL_OK)
+        return HAL_ERROR;
+
+    // 开启DLPF
+    if (MPU6050_Write(CONFIG, 0x03) != HAL_OK)
+        return HAL_ERROR;
+
+    // 陀螺仪量程 ±2000 dps
+    if (MPU6050_Write(GYRO_CONFIG, 0x18) != HAL_OK)
+        return HAL_ERROR;
+
+    // 加速度量程 ±2g
+    if (MPU6050_Write(ACCEL_CONFIG, 0x00) != HAL_OK)
+        return HAL_ERROR;
+
+    // 数据就绪中断使能（如果INT引脚没接，也可以先不写这一句）
+    if (MPU6050_Write(INT_ENABLE, 0x01) != HAL_OK)
+        return HAL_ERROR;
+
+    return HAL_OK;
+}
+
+HAL_StatusTypeDef MPU6050_ReadBytes(uint8_t addr, uint8_t *buf, uint16_t len)
+{
+    return HAL_I2C_Mem_Read(&hi2c2,
+                            MPU6050_ADDR,
+                            addr,
+                            I2C_MEMADD_SIZE_8BIT,
+                            buf,
+                            len,
+                            100);
+}
+
+HAL_StatusTypeDef MPU6050_GetData(void)
+{
+    uint8_t buf[14];
+
+    if (MPU6050_ReadBytes(ACCEL_XOUT_H, buf, 14) != HAL_OK)
+        return HAL_ERROR;
+
+    ax = (int16_t)((buf[0]  << 8) | buf[1]);
+    ay = (int16_t)((buf[2]  << 8) | buf[3]);
+    az = (int16_t)((buf[4]  << 8) | buf[5]);
+
+    // buf[6], buf[7] 是温度，如果你后面要用可以再加变量保存
+    gx = (int16_t)((buf[8]  << 8) | buf[9]);
+    gy = (int16_t)((buf[10] << 8) | buf[11]);
+    gz = (int16_t)((buf[12] << 8) | buf[13]);
+
+    return HAL_OK;
+}
